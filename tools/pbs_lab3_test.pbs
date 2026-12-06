@@ -1,0 +1,17 @@
+#!/bin/bash
+# Лаба 3: короткая пробная задача (1-2 минуты) - проверить сборку, mpirun и размещение процессов
+# на двух узлах перед полной серией.
+#   qsub tools/pbs_lab3_test.pbs   ->   cat matmul_test.o<id>
+#PBS -N matmul_test
+#PBS -l nodes=2:ppn=8
+#PBS -l walltime=00:10:00
+#PBS -j oe
+##PBS -A <код_проекта>
+
+cd "$PBS_O_WORKDIR"
+. tools/cluster_env_lab3.sh
+
+echo "Узлы задачи:"; sort "$PBS_NODEFILE" | uniq -c
+export PROCS="1 2 8 16" SIZES="200 400" RUNS=1
+bash tools/run_experiments_lab3.sh
+cat data/results_lab3.csv
